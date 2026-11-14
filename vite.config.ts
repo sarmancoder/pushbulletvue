@@ -21,13 +21,18 @@ const crxPlugin = crx({
       default_popup: 'index.html#/popup',
       default_icon: icons
     },
+    background: {
+      service_worker: 'src/background.ts',
+      type: 'module' // Recomendado si usas ES Modules (import/export)
+    },
     host_permissions: [
       "https://www.pushbullet.com/*"
     ],
     permissions: [
       "tabs",
       "scripting",
-      "notifications"
+      "notifications",
+      "storage"
     ]
   }
 })

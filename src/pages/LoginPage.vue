@@ -134,6 +134,8 @@ function setTokenAndRedirect(token: string) {
     appToken.value = token
     // Volvemos a la ruta que originó el login (por ejemplo /popup) o a la principal
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
+    console.log('setting token')
+    chrome.storage.local.set({ 'access_token': token },)
     router.push(redirect)
 }
 

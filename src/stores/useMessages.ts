@@ -28,6 +28,7 @@ const mapPushesToMessage = (x: PusherType) => ({
 } as Message)
 
 export const useMessagesStore = defineStore('counter', () => {
+    chrome.runtime.connect({ name: "popup-channel" });
     const appToken = ref('')
     const user = ref<User | null>()
     const cursor = ref('')
@@ -60,7 +61,7 @@ export const useMessagesStore = defineStore('counter', () => {
 
             const _messages = (msgs.map(mapPushesToMessage)).sort((a, b) => a.timestamp - b.timestamp);
             if (timestamp > 0) {
-                var notificationId = 'pushbullet_notification_' + Date.now();
+                /*var notificationId = 'pushbullet_notification_' + Date.now();
                 chrome.notifications.create(notificationId, {
                     type: 'basic',
                     iconUrl: 'icons/icon128.png',
@@ -74,7 +75,7 @@ export const useMessagesStore = defineStore('counter', () => {
                             url: _messages[0].type == 'link' ? _messages[0].text : chrome.runtime.getURL('index.html#/')
                         })
                     }
-                });
+                });*/
                 messages.value = [...messages.value, ..._messages]
             } else {
                 // Paginación
@@ -171,6 +172,7 @@ export const useMessagesStore = defineStore('counter', () => {
             socket.value.close()
             socket.value = undefined
         }
+        chrome.storage.local.remove('access_token')
         appToken.value = ''
         user.value = null
         messages.value = []
